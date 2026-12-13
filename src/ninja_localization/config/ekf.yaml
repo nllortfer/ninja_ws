@@ -18,6 +18,14 @@ ekf_filter_node:
                    false, false, false, #wx, wy, wz
                    false, false, false] #ax, ay, az
 
+    #odometria visual: solo pose x, y
+    odom1: /visual_odometry
+    odom1_config: [true,  true,  false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+
     #imu: no yaw
     imu0: /imu_sensor_broadcaster/imu
     imu0_config: [false, false, false,

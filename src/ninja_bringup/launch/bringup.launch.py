@@ -68,6 +68,7 @@ def generate_launch_description():
 
         include("ninja_localization", "ekf.launch.py", {"use_sim_time": "false"}),
         include("ninja_localization", "depth_to_scan.launch.py", {"use_sim_time": "false"}),
+        include("ninja_localization", "visual_odometry.launch.py", {"use_sim_time": "false"}),
 
         Node(
             package="rviz2",
