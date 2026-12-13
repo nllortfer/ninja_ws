@@ -10,6 +10,7 @@ Small three-wheel robot that can move in any direction, build a map of a room an
 - **Make a map (SLAM)**: the robot draws a map of the room while it moves.
 - **Navigate**: click a point on the map and the robot goes there by itself, avoiding walls.
 - **Waypoints**: click several points; the robot visits them in order and waits for your OK at each one.
+- **Visual odometry** (real robot): the camera measures how far the robot moves, so it gets less lost than with the wheels alone.
 
 Before every trip the robot does one slow full turn to look around.
 
@@ -24,6 +25,18 @@ source install/setup.bash
 ```
 
 Run `source install/setup.bash` in **every new terminal** you open.
+
+For the real robot you also need **PyCuVSLAM** (NVIDIA visual odometry, needs an NVIDIA GPU). The ready-made pip package does not work with this Python, so it is built once from NVIDIA's files:
+
+```bash
+cd /tmp
+V=17.0.1
+curl -LO https://github.com/nvidia-isaac/cuVSLAM/releases/download/v$V/cuvslam-cpp-$V-x86_64-cuda13.2.0-ubuntu24.04.tar.gz
+curl -L https://github.com/nvidia-isaac/cuVSLAM/archive/refs/tags/v$V.tar.gz | tar xz
+mkdir cuvslam_sdk && tar xzf cuvslam-cpp-$V-*.tar.gz -C cuvslam_sdk
+CXXFLAGS="-include algorithm" CUVSLAM_BUILD_DIR=/tmp/cuvslam_sdk pip install --user --break-system-packages ./cuVSLAM-$V/python
+rm -rf cuvslam_sdk cuVSLAM-$V cuvslam-cpp-*.tar.gz
+```
 
 ## Simulation
 
@@ -106,6 +119,7 @@ Robot pequeño de tres ruedas que se mueve en cualquier dirección, hace un mapa
 - **Hacer un mapa (SLAM)**: el robot dibuja el mapa de la habitación mientras se mueve.
 - **Navegar**: haces clic en un punto del mapa y el robot va solo, esquivando paredes.
 - **Waypoints**: marcas varios puntos; el robot los visita en orden y en cada uno espera tu OK.
+- **Odometría visual** (robot real): la cámara mide cuánto se mueve el robot, así se pierde menos que solo con las ruedas.
 
 Antes de cada recorrido el robot da una vuelta lenta sobre sí mismo para mirar alrededor.
 
@@ -120,6 +134,18 @@ source install/setup.bash
 ```
 
 Haz `source install/setup.bash` en **cada terminal nuevo** que abras.
+
+Para el robot real también hace falta **PyCuVSLAM** (la odometría visual de NVIDIA, necesita una gráfica NVIDIA). El paquete pip ya hecho no funciona con este Python, así que se compila una vez con los ficheros de NVIDIA:
+
+```bash
+cd /tmp
+V=17.0.1
+curl -LO https://github.com/nvidia-isaac/cuVSLAM/releases/download/v$V/cuvslam-cpp-$V-x86_64-cuda13.2.0-ubuntu24.04.tar.gz
+curl -L https://github.com/nvidia-isaac/cuVSLAM/archive/refs/tags/v$V.tar.gz | tar xz
+mkdir cuvslam_sdk && tar xzf cuvslam-cpp-$V-*.tar.gz -C cuvslam_sdk
+CXXFLAGS="-include algorithm" CUVSLAM_BUILD_DIR=/tmp/cuvslam_sdk pip install --user --break-system-packages ./cuVSLAM-$V/python
+rm -rf cuvslam_sdk cuVSLAM-$V cuvslam-cpp-*.tar.gz
+```
 
 ## Simulación
 
