@@ -4,7 +4,7 @@ enable_depth: true
 # si es mas grande se pierden paquetes por dds
 depth_module.depth_profile: "640x480x30"
 
-enable_color: false
+enable_color: true
 rgb_camera.color_profile: "640x480x30"
 rgb_camera.enable_auto_exposure: true
 

@@ -26,16 +26,10 @@ source install/setup.bash
 
 Run `source install/setup.bash` in **every new terminal** you open.
 
-For the real robot you also need **PyCuVSLAM** (NVIDIA visual odometry, needs an NVIDIA GPU). The ready-made pip package does not work with this Python, so it is built once from NVIDIA's files:
+For the real robot you also need the **RTAB-Map** visual odometry (standard ROS package):
 
 ```bash
-cd /tmp
-V=17.0.1
-curl -LO https://github.com/nvidia-isaac/cuVSLAM/releases/download/v$V/cuvslam-cpp-$V-x86_64-cuda13.2.0-ubuntu24.04.tar.gz
-curl -L https://github.com/nvidia-isaac/cuVSLAM/archive/refs/tags/v$V.tar.gz | tar xz
-mkdir cuvslam_sdk && tar xzf cuvslam-cpp-$V-*.tar.gz -C cuvslam_sdk
-CXXFLAGS="-include algorithm" CUVSLAM_BUILD_DIR=/tmp/cuvslam_sdk pip install --user --break-system-packages ./cuVSLAM-$V/python
-rm -rf cuvslam_sdk cuVSLAM-$V cuvslam-cpp-*.tar.gz
+sudo apt install ros-lyrical-rtabmap-odom
 ```
 
 ## Simulation
@@ -135,16 +129,10 @@ source install/setup.bash
 
 Haz `source install/setup.bash` en **cada terminal nuevo** que abras.
 
-Para el robot real también hace falta **PyCuVSLAM** (la odometría visual de NVIDIA, necesita una gráfica NVIDIA). El paquete pip ya hecho no funciona con este Python, así que se compila una vez con los ficheros de NVIDIA:
+Para el robot real también hace falta la odometría visual de **RTAB-Map** (paquete estándar de ROS):
 
 ```bash
-cd /tmp
-V=17.0.1
-curl -LO https://github.com/nvidia-isaac/cuVSLAM/releases/download/v$V/cuvslam-cpp-$V-x86_64-cuda13.2.0-ubuntu24.04.tar.gz
-curl -L https://github.com/nvidia-isaac/cuVSLAM/archive/refs/tags/v$V.tar.gz | tar xz
-mkdir cuvslam_sdk && tar xzf cuvslam-cpp-$V-*.tar.gz -C cuvslam_sdk
-CXXFLAGS="-include algorithm" CUVSLAM_BUILD_DIR=/tmp/cuvslam_sdk pip install --user --break-system-packages ./cuVSLAM-$V/python
-rm -rf cuvslam_sdk cuVSLAM-$V cuvslam-cpp-*.tar.gz
+sudo apt install ros-lyrical-rtabmap-odom
 ```
 
 ## Simulación

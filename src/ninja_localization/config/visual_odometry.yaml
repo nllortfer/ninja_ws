@@ -1,0 +1,13 @@
+# odometria visual estereo de rtabmap con las ir de la realsense (emisor apagado)
+# parametros: https://github.com/introlab/rtabmap_ros/blob/ros2/rtabmap_odom/doc/stereo_odometry.md
+visual_odometry:
+  ros__parameters:
+    frame_id: base_footprint
+    odom_frame_id: odom
+    publish_tf: false #el tf odom->base_footprint lo publica el ekf
+    approx_sync: false #infra1 e infra2 llevan el mismo stamp
+    wait_for_transform: 0.2
+
+    # parametros de rtabmap: siempre como string
+    Reg/Force3DoF: "true" #robot 2d: solo x, y, yaw
+    Odom/ResetCountdown: "1" #si se pierde, reinicia en la ultima pose buena
